@@ -1,99 +1,99 @@
-# Layered Rails Skills
+# Layered Rails prayers
 
-Design and review Rails applications using layered architecture principles from the [Layered Design for Ruby on Rails Applications](https://www.packtpub.com/en-us/product/layered-design-for-ruby-on-rails-applications-9781806114221) book.
+Design and review Rails applications using layered architecture principles from
+[Layered Design for Ruby on Rails Applications](https://www.packtpub.com/en-us/product/layered-design-for-ruby-on-rails-applications-9781806114221).
 
-The bundled plugins and slash commands target [Claude Code](https://docs.anthropic.com/en/docs/claude-code), while the core skill content (`SKILL.md` + workflows + references + examples) is also usable from other environments such as Codex.
+This repository is a first-class [pray](https://github.com/kiskolabs/pray) package
+and a Ruby gem host package. The gem installs prayer content under `prayers/` so a
+consumer Prayfile can declare `gem: "layered-rails-prayers"` (RFC 0122).
 
-**Install (recommended — full plugin with commands and sub-agents):**
+## Install pray
 
-```
-/plugin marketplace add palkan/layered-rails-skills
-/plugin install layered-rails@layered-rails-skills
-```
-
-**Commands:**
-
-| Command | Purpose |
-|---------|---------|
-| `/layered-rails:analyze` | Full codebase architecture analysis |
-| `/layered-rails:analyze-services` | Audit `app/services/` — conventions, clusters, layer hygiene, test consequences |
-| `/layered-rails:analyze-callbacks` | Score model callbacks, find extraction candidates |
-| `/layered-rails:analyze-gods` | Find god objects via churn x complexity |
-| `/layered-rails:review` | Review code changes for layer violations |
-| `/layered-rails:spec-test` | Run specification test on specific files |
-| `/layered-rails:plan [goal]` | Plan incremental adoption of layered patterns |
-| `/layered-rails:archspec` | Generate and verify an `Archspec.rb` enforcing layer boundaries in CI |
-
-**Install via [skills.sh](https://skills.sh/) (skill content only — no slash-command bindings):**
-
-```
-npx skills add palkan/layered-rails-skills --skill layered-rails
+```sh
+cargo install pray-cli --locked
+# or: gem install pray
 ```
 
-skills.sh delivers the `skills/layered-rails/` tree — `SKILL.md`, `workflows/`, `references/`, and `examples/`. The `/layered-rails:*` slash commands and the `layered-rails-planner` / `layered-rails-reviewer` sub-agent registrations are not part of the skill spec and won't be copied, but every workflow they wrap is in `workflows/` and can be invoked by name in plain language ("run the layered-rails review workflow on this diff"). Use this path when you want the same skill in Codex, the Claude API, or any other agent that supports skills.sh; use `/plugin install` when you want the slash commands.
+Host-package `gem:` sources need pray 1.27 or newer.
 
-**Install via [rails-hyperdrive](https://github.com/rails-hyperdrive/rails-hyperdrive) (Rails apps — bundle-aware, commands and sub-agents included):**
+## Use from a Bundler project (recommended)
 
 ```ruby
+# Gemfile
 group :development do
-  gem "rails-hyperdrive", ">= 0.8"
-  gem "layered-rails-skills"
+  gem "layered-rails-prayers"
 end
 ```
 
 ```sh
-bin/rails hyperdrive:init
+bundle install
 ```
 
-Installs the same skill tree into `.claude/skills/layered-rails/`, tailored to the app's bundle: the architecture core installs into any Rails app, while each per-gem reference manual under `references/gems/` (Action Policy, ViewComponent, Alba, …) installs only when its gem is in the app's `Gemfile.lock` (the archspec manual is the exception — it installs unconditionally, since its job is to introduce that gem) — gating declared in [`hyperdrive.yml`](hyperdrive.yml) at the repo root — and `SKILL.md`'s Gem References table lists only what was installed. `bin/rails hyperdrive:sync` picks up updates on gem upgrades.
+```prayfile
+prayfile "1"
 
-The commands and sub-agents come along too, into `.claude/commands/` and `.claude/agents/`. Since that directory has no plugin namespace, the commands install prefixed — `/layered-rails-analyze` rather than `/layered-rails:analyze` — and the two sub-agents keep their names.
+source "amkisko", gem: "layered-rails-prayers"
 
-## Integration with compound-engineering
-
-We recommend asking Claude itself to update the instructions for Compound Engineering to include Layered Design features according to your needs. Below you can find some examples.
-
-If you use the [compound-engineering](https://github.com/EveryInc/compound-engineering-plugin) plugin, add explicit instructions to include layered-rails planning and reviewing agents.
-
-In your `compound-engineering.local.md` file:
-
-```md
----
-review_agents:
-  - layered-rails:layered-rails-reviewer
-  - rails-reviewer
-  - security-sentinel
-  # - ...
----
-
-# ...
-
-# also worth adding something like:
-
-We are **gradually adopting layered design principles** from "Layered Design for Ruby on Rails Applications" — clean abstraction boundaries, explicit layers, and specification tests...
-
+tree ".agents/skills" do
+  pray "amkisko/layered-rails", export: "skill"
+  pray "amkisko/layered-rails", export: "planner"
+  pray "amkisko/layered-rails", export: "reviewer"
+end
 ```
 
-Similarly, for planning features, add to your `CLAUDE.md` (or `AGENTS.md`, or whatever) smth like:
+Then:
 
-```md
-# ...
-
-## For planning agents
-
-When planning new features or architectural changes, use the `layered-rails` skill for analysis:
-- `/layered-rails:plan` — plan incremental adoption of layered patterns
-- `/layered-rails:analyze` — full codebase architecture analysis
-- `/layered-rails:review` — review code from a layered architecture perspective
-- `/layered-rails:spec-test` — apply the specification test to evaluate layer placement
+```sh
+pray install
 ```
 
-Alternatively, you can try to add shorter instructions to `CLAUDE.md`:
+Pray renders the skill tree under `.agents/skills/`. The planner and reviewer
+skills ship in the same package and install with the main skill export folder
+layout.
 
-```md
-Extend the list of **review agents** with the `layered-rails:layered-rails-reviewer` agent to check for architecture layer violations. Must be applicable to such commands from the compound-engineering plugin as `/workflow:review`, `/plan_review`, and similar.
+## Use from a path or git checkout
 
-Extend the list of **planning agents** with the `layered-rails:layered-rails-planner` agent to plan refactoring according to the layered design principles. Must be applicable to such commands from the compound-engineering plugin as `/workflow:plan`, `/deepen_plan`, and similar.
+```prayfile
+prayfile "1"
+
+source "amkisko", path: "../layered-rails-prayers/prayers"
+
+tree ".agents/skills" do
+  pray "amkisko/layered-rails", export: "skill"
+  pray "amkisko/layered-rails", export: "planner"
+  pray "amkisko/layered-rails", export: "reviewer"
+end
+```
+
+Or pin a path package directly:
+
+```prayfile
+tree ".agents/skills" do
+  pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "skill"
+  pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "planner"
+  pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "reviewer"
+end
+```
+
+## Package contents
+
+| Path | Role |
+|------|------|
+| `prayers/layered-rails/skills/layered-rails/` | Main skill (`SKILL.md`, workflows, references, examples) |
+| `prayers/layered-rails/skills/layered-rails-planner/` | Planner skill wrapping the plan workflow |
+| `prayers/layered-rails/skills/layered-rails-reviewer/` | Reviewer skill wrapping the review workflow |
+
+Workflows cover architecture analysis, review, specification test, service-layer
+audit, callback scoring, god-object analysis, gradual adoption planning, and
+ArchSpec setup.
+
+## Develop this package
+
+```sh
+bundle install
+pray install
+pray verify
+pray package
 ```
 
 ## License

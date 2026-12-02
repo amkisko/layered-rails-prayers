@@ -1,0 +1,84 @@
+Package::Specification.new do |spec|
+  spec.name = "amkisko/layered-rails"
+  spec.version = "4.0.0"
+  spec.summary = "Layered Rails architecture guidance as pray skills and workflows"
+  spec.files = [
+    "README.md",
+    "skills/layered-rails/SKILL.md",
+    "skills/layered-rails/examples/authorization-to-policy.md",
+    "skills/layered-rails/examples/callbacks-to-service.md",
+    "skills/layered-rails/examples/complex-input-to-form-object.md",
+    "skills/layered-rails/examples/current-from-model.md",
+    "skills/layered-rails/examples/god-object-decomposition.md",
+    "skills/layered-rails/examples/implicit-to-explicit-state-machine.md",
+    "skills/layered-rails/examples/query-to-query-object.md",
+    "skills/layered-rails/examples/view-logic-to-presenter.md",
+    "skills/layered-rails/references/anti-patterns/callbacks.md",
+    "skills/layered-rails/references/anti-patterns/concerns.md",
+    "skills/layered-rails/references/anti-patterns/helpers.md",
+    "skills/layered-rails/references/anti-patterns/jobs.md",
+    "skills/layered-rails/references/anti-patterns/layer-violations.md",
+    "skills/layered-rails/references/anti-patterns/service-objects.md",
+    "skills/layered-rails/references/anti-patterns/testing.md",
+    "skills/layered-rails/references/core/architecture-layers.md",
+    "skills/layered-rails/references/core/extraction-signals.md",
+    "skills/layered-rails/references/core/specification-test.md",
+    "skills/layered-rails/references/gems/action-policy.md",
+    "skills/layered-rails/references/gems/active-agent.md",
+    "skills/layered-rails/references/gems/active-delivery.md",
+    "skills/layered-rails/references/gems/active-job-performs.md",
+    "skills/layered-rails/references/gems/alba.md",
+    "skills/layered-rails/references/gems/anyway-config.md",
+    "skills/layered-rails/references/gems/archspec.md",
+    "skills/layered-rails/references/gems/rubanok.md",
+    "skills/layered-rails/references/gems/view-component.md",
+    "skills/layered-rails/references/gems/workflow.md",
+    "skills/layered-rails/references/patterns/collaborator-objects.md",
+    "skills/layered-rails/references/patterns/concerns.md",
+    "skills/layered-rails/references/patterns/filter-objects.md",
+    "skills/layered-rails/references/patterns/form-objects.md",
+    "skills/layered-rails/references/patterns/policy-objects.md",
+    "skills/layered-rails/references/patterns/presenters.md",
+    "skills/layered-rails/references/patterns/query-objects.md",
+    "skills/layered-rails/references/patterns/repositories.md",
+    "skills/layered-rails/references/patterns/serializers.md",
+    "skills/layered-rails/references/patterns/service-objects.md",
+    "skills/layered-rails/references/patterns/state-machines.md",
+    "skills/layered-rails/references/patterns/value-objects.md",
+    "skills/layered-rails/references/topics/ai-integration.md",
+    "skills/layered-rails/references/topics/authorization.md",
+    "skills/layered-rails/references/topics/callbacks.md",
+    "skills/layered-rails/references/topics/configuration.md",
+    "skills/layered-rails/references/topics/current-attributes.md",
+    "skills/layered-rails/references/topics/instrumentation.md",
+    "skills/layered-rails/references/topics/notifications.md",
+    "skills/layered-rails/references/topics/view-components.md",
+    "skills/layered-rails/workflows/analyze-callbacks.md",
+    "skills/layered-rails/workflows/analyze-gods.md",
+    "skills/layered-rails/workflows/analyze-services.md",
+    "skills/layered-rails/workflows/analyze.md",
+    "skills/layered-rails/workflows/archspec.md",
+    "skills/layered-rails/workflows/plan.md",
+    "skills/layered-rails/workflows/review.md",
+    "skills/layered-rails/workflows/spec-test.md",
+    "skills/layered-rails-planner/SKILL.md",
+    "skills/layered-rails-reviewer/SKILL.md"
+  ]
+  spec.exports = {
+    "skill" => {
+      type: "folder",
+      path: "skills/layered-rails",
+      summary: "Layered Rails architecture skill with workflows, patterns, and references"
+    },
+    "planner" => {
+      type: "folder",
+      path: "skills/layered-rails-planner",
+      summary: "Planner skill that runs the gradual layerification workflow"
+    },
+    "reviewer" => {
+      type: "folder",
+      path: "skills/layered-rails-reviewer",
+      summary: "Reviewer skill that runs the layered architecture review workflow"
+    }
+  }
+end

@@ -1,0 +1,9 @@
+prayfile "1"
+
+source "local", path: "prayers"
+
+tree ".agents/skills" do
+  pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "skill"
+  pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "planner"
+  pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "reviewer"
+end

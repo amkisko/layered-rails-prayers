@@ -1,12 +1,9 @@
 /.bundle/
 /Gemfile.lock
-/gemfiles/*.lock
-/rails-hyperdrive/*/Gemfile.lock
 /pkg/
 /tmp/
 /log/
-/node_modules/
 *.gem
-*.sqlite3
-.claude/*.local.*
-/docs/plans/
+.pray/
+.agents/
+Prayfile.lock
