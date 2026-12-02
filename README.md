@@ -34,6 +34,10 @@ prayfile "1"
 
 source "amkisko", gem: "layered-rails-prayers"
 
+compose "AGENTS.md" do
+  pray "amkisko/layered-rails", export: "guidance"
+end
+
 tree ".agents/skills" do
   pray "amkisko/layered-rails", export: "skill"
   pray "amkisko/layered-rails", export: "planner"
@@ -47,9 +51,8 @@ Then:
 pray install
 ```
 
-Pray renders the skill tree under `.agents/skills/`. The planner and reviewer
-skills ship in the same package and install with the main skill export folder
-layout.
+Pray composes standing rules into `AGENTS.md` and renders the skill tree under
+`.agents/skills/`. The planner and reviewer skills ship in the same package.
 
 ## Use from a path or git checkout
 
@@ -57,6 +60,10 @@ layout.
 prayfile "1"
 
 source "amkisko", path: "../layered-rails-prayers/prayers"
+
+compose "AGENTS.md" do
+  pray "amkisko/layered-rails", export: "guidance"
+end
 
 tree ".agents/skills" do
   pray "amkisko/layered-rails", export: "skill"
@@ -68,6 +75,10 @@ end
 Or pin a path package directly:
 
 ```prayfile
+compose "AGENTS.md" do
+  pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "guidance"
+end
+
 tree ".agents/skills" do
   pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "skill"
   pray "amkisko/layered-rails", path: "../layered-rails-prayers/prayers/layered-rails", export: "planner"
@@ -79,6 +90,7 @@ end
 
 | Path | Role |
 |------|------|
+| `prayers/layered-rails/exports/layered-rails.md` | AGENTS.md fragment (`export: "guidance"`) |
 | `prayers/layered-rails/skills/layered-rails/` | Main skill (`SKILL.md`, workflows, references, examples) |
 | `prayers/layered-rails/skills/layered-rails-planner/` | Planner skill wrapping the plan workflow |
 | `prayers/layered-rails/skills/layered-rails-reviewer/` | Reviewer skill wrapping the review workflow |

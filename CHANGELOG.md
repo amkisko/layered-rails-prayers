@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.1.0
+
+- Add `guidance` fragment export for standing layered-architecture rules in `AGENTS.md`.
+- Keep deep workflows, pattern manuals, and gem notes in the skill exports.
+
 ## 4.0.0
 
 - Renamed the project to `layered-rails-prayers`.

@@ -1,9 +1,10 @@
 Package::Specification.new do |spec|
   spec.name = "amkisko/layered-rails"
-  spec.version = "4.0.0"
-  spec.summary = "Layered Rails architecture guidance as pray skills and workflows"
+  spec.version = "4.1.0"
+  spec.summary = "Layered Rails architecture guidance as pray skills, workflows, and an AGENTS.md fragment"
   spec.files = [
     "README.md",
+    "exports/layered-rails.md",
     "skills/layered-rails/SKILL.md",
     "skills/layered-rails/examples/authorization-to-policy.md",
     "skills/layered-rails/examples/callbacks-to-service.md",
@@ -65,6 +66,11 @@ Package::Specification.new do |spec|
     "skills/layered-rails-reviewer/SKILL.md"
   ]
   spec.exports = {
+    "guidance" => {
+      type: "fragment",
+      path: "exports/layered-rails.md",
+      summary: "Standing layered-architecture rules for AGENTS.md"
+    },
     "skill" => {
       type: "folder",
       path: "skills/layered-rails",

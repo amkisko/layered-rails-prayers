@@ -2,6 +2,10 @@ prayfile "1"
 
 source "local", path: "prayers"
 
+compose "AGENTS.md" do
+  pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "guidance"
+end
+
 tree ".agents/skills" do
   pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "skill"
   pray "amkisko/layered-rails", path: "prayers/layered-rails", export: "planner"
